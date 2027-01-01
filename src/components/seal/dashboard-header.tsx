@@ -1,16 +1,28 @@
 "use client";
 
-import { Menu, Plus, ShieldCheck, ShieldAlert } from "lucide-react";
+import { Database, Menu, Plus, ShieldCheck, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AccountMenu } from "@/components/admin/account-menu";
 
 interface DashboardHeaderProps {
   dateLabel: string;
   consistencyOk: boolean;
   onMenu: () => void;
   onCreate: () => void;
+  onOpenDataManager: () => void;
+  onToast: (m: string) => void;
+  showCreateSeal: boolean;
 }
 
-export function DashboardHeader({ dateLabel, consistencyOk, onMenu, onCreate }: DashboardHeaderProps) {
+export function DashboardHeader({
+  dateLabel,
+  consistencyOk,
+  onMenu,
+  onCreate,
+  onOpenDataManager,
+  onToast,
+  showCreateSeal,
+}: DashboardHeaderProps) {
   return (
     <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-white/80 bg-[#EEF1F4]/85 px-4 py-4 backdrop-blur-md sm:px-6 lg:px-8">
       <div className="flex items-center gap-3">
@@ -40,10 +52,27 @@ export function DashboardHeader({ dateLabel, consistencyOk, onMenu, onCreate }: 
           </div>
         </div>
       </div>
-      <Button variant="default" size="default" onClick={onCreate} className="h-10 rounded-xl px-4 shadow-md">
-        <Plus className="h-4 w-4" />
-        新建用印申請
-      </Button>
+
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={onOpenDataManager}
+          className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-xl border border-white/80 bg-white/80 px-3 text-xs font-medium text-slate-700 hover:bg-white"
+          aria-label="數據管理：匯入、匯出或清除數據"
+        >
+          <Database className="h-4 w-4 text-[#6B8BA4]" />
+          <span className="hidden md:inline">數據管理</span>
+        </button>
+        {showCreateSeal ? (
+          <Button variant="default" size="default" onClick={onCreate} className="h-10 rounded-xl px-4 shadow-md">
+            <Plus className="h-4 w-4" />
+            新建用印申請
+          </Button>
+        ) : null}
+        <div className="pl-1">
+          <AccountMenu onOpenDataManager={onOpenDataManager} onToast={onToast} />
+        </div>
+      </div>
     </header>
   );
 }

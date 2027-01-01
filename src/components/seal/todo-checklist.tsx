@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Loader2, Plus } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -12,32 +12,25 @@ import { cn } from "@/lib/utils";
 interface TodoChecklistProps {
   todos: TodoItem[];
   todayKey: string;
-  onAdd: (title: string, dueDate: string) => Promise<void>;
-  onToggle: (id: number, done: boolean) => Promise<void>;
+  onAdd: (title: string, dueDate: string) => void;
+  onToggle: (id: number, done: boolean) => void;
+  onRemove: (id: number) => void;
 }
 
 /** 下一步行動：可勾選清單；到期日為「今天」以紅字高亮 */
-export function TodoChecklist({ todos, todayKey, onAdd, onToggle }: TodoChecklistProps) {
+export function TodoChecklist({ todos, todayKey, onAdd, onToggle, onRemove }: TodoChecklistProps) {
   const [title, setTitle] = useState("");
   const [dueDate, setDueDate] = useState(todayKey);
-  const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const openCount = todos.filter((t) => !t.done).length;
 
-  const handleAdd = async (e: FormEvent) => {
+  const handleAdd = (e: FormEvent) => {
     e.preventDefault();
     setError(null);
     if (!title.trim()) return setError("請輸入待辦內容");
-    setBusy(true);
-    try {
-      await onAdd(title.trim(), dueDate);
-      setTitle("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "新增失敗");
-    } finally {
-      setBusy(false);
-    }
+    onAdd(title.trim(), dueDate);
+    setTitle("");
   };
 
   return (
@@ -66,8 +59,8 @@ export function TodoChecklist({ todos, todayKey, onAdd, onToggle }: TodoChecklis
             aria-label="到期日"
             className="sm:w-40"
           />
-          <Button type="submit" variant="blue" disabled={busy} className="h-9 rounded-xl">
-            {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+          <Button type="submit" variant="blue" className="h-9 rounded-xl">
+            <Plus className="h-4 w-4" />
             新增
           </Button>
         </form>
@@ -105,6 +98,15 @@ export function TodoChecklist({ todos, todayKey, onAdd, onToggle }: TodoChecklis
                 >
                   {isToday ? "今天到期" : isPastDue ? `已逾期 · ${formatShortDateKey(todo.dueDate)}` : `到期 ${formatShortDateKey(todo.dueDate)}`}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => onRemove(todo.id)}
+                  aria-label={`刪除「${todo.title}」`}
+                  title="刪除待辦"
+                  className="cursor-pointer rounded-lg p-1 text-slate-400 hover:bg-[#F6DEDB]/70 hover:text-[#A4514A]"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </button>
               </li>
             );
           })}

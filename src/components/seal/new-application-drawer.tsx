@@ -18,7 +18,7 @@ interface NewApplicationDrawerProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   busy: boolean;
-  onSubmit: (input: NewApplicationFormValues) => Promise<void>;
+  onSubmit: (input: NewApplicationFormValues) => void | Promise<void>;
 }
 
 const EMPTY = {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Eye, Search } from "lucide-react";
+import { Eye, Pencil, Search, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Select } from "@/components/ui/input";
@@ -14,9 +14,11 @@ const STATUS_OPTIONS: StatusFilter[] = ["全部", "審批中", "已通過", "已
 interface ApplicationTableProps {
   applications: SealApplication[];
   onView: (id: number) => void;
+  onEdit: (app: SealApplication) => void;
+  onDelete: (app: SealApplication) => void;
 }
 
-export function ApplicationTable({ applications, onView }: ApplicationTableProps) {
+export function ApplicationTable({ applications, onView, onEdit, onDelete }: ApplicationTableProps) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<StatusFilter>("全部");
 
@@ -104,10 +106,14 @@ export function ApplicationTable({ applications, onView }: ApplicationTableProps
                     <StatusBadge status={a.status} />
                   </td>
                   <td className="px-4 py-3 text-right">
-                    <Button variant="outline" size="sm" onClick={() => onView(a.id)}>
-                      <Eye className="h-3.5 w-3.5" />
-                      查看
-                    </Button>
+                    <div className="inline-flex gap-1">
+                      <Button variant="outline" size="sm" onClick={() => onView(a.id)}>
+                        <Eye className="h-3.5 w-3.5" />
+                        查看
+                      </Button>
+                      <Button variant="outline" size="icon" onClick={() => onEdit(a)} aria-label={`編輯 #${a.id}`} title="編輯申請"><Pencil className="h-3.5 w-3.5" /></Button>
+                      <Button variant="ghost" size="icon" onClick={() => onDelete(a)} aria-label={`刪除 #${a.id}`} title="刪除申請" className="text-[#A4514A] hover:bg-[#F6DEDB]"><Trash2 className="h-3.5 w-3.5" /></Button>
+                    </div>
                   </td>
                 </tr>
               ))}
