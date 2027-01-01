@@ -276,7 +276,7 @@ export function SealDashboard() {
           </section>
 
           <footer className="pb-4 pt-2 text-center text-xs text-slate-400">
-            資料來源：PostgreSQL（Drizzle ORM）· 所有統計由 src/lib/seal-metrics.ts 即時計算
+            資料來源：PostgreSQL（Drizzle ORM，不可用時自動降級至內建演示資料）· 所有統計由 src/lib/seal-metrics.ts 即時計算
           </footer>
         </main>
       </div>
