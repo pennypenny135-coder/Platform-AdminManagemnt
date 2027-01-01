@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   color-scheme: light;
   --background: #eef1f4;
@@ -21,4 +23,128 @@ body {
 * {
   scrollbar-width: thin;
   scrollbar-color: #cbd5e1 transparent;
+}
+
+/* ============================================================
+   暗黑模式：覆寫 Tailwind 色票，讓既有 class 自動反轉
+   ============================================================ */
+.dark {
+  color-scheme: dark;
+  scrollbar-color: #33445f transparent;
+
+  --background: #0b1220;
+  --foreground: #f1f5f9;
+
+  /* 中性色：低價位轉為深色表面，高價位轉為淺色文字 */
+  --color-slate-50: #0b1220;
+  --color-slate-100: #131c2e;
+  --color-slate-200: #22304a;
+  --color-slate-300: #33445f;
+  --color-slate-400: #7c8da8;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #cbd5e1;
+  --color-slate-700: #e2e8f0;
+  --color-slate-800: #f1f5f9;
+  --color-slate-900: #f8fafc;
+  --color-slate-950: #ffffff;
+
+  /* white 主要作為卡片／輸入框表面 */
+  --color-white: #131c2e;
+}
+
+/* 深色按鈕／頭像／Toast 仍需在暗色下保持深色底 */
+.dark .bg-slate-900 {
+  background-color: #0f172a;
+}
+.dark .bg-slate-800 {
+  background-color: #1e293b;
+}
+.dark .bg-slate-700 {
+  background-color: #334155;
+}
+.dark .hover\:bg-slate-700:hover {
+  background-color: #334155;
+}
+.dark .bg-slate-900\/40,
+.dark .bg-slate-900\/35,
+.dark .bg-slate-900\/30,
+.dark .bg-slate-900\/25 {
+  background-color: rgba(2, 6, 23, 0.68);
+}
+
+/* 彩色按鈕與標籤上的白字維持高對比 */
+.dark .text-white {
+  color: #f8fafc;
+}
+.dark .ring-white {
+  --tw-ring-color: #131c2e;
+}
+
+/* ------------------------------------------------------------
+   淡雅自訂色（#RRGGBB）在暗色下的對應：以 class 子串覆寫，
+   同時涵蓋透明度變體（例如 bg-[#F6DEDB]/40）
+   ------------------------------------------------------------ */
+.dark [class*="bg-[#F6DEDB]"] { background-color: #3d2228; }
+.dark [class*="bg-[#E1EAF2]"] { background-color: #1c2d3d; }
+.dark [class*="bg-[#E3EDE4]"] { background-color: #1d3326; }
+.dark [class*="bg-[#E4E9EE]"] { background-color: #1c2735; }
+.dark [class*="bg-[#EEF1F4]"] { background-color: #131c2e; }
+.dark [class*="bg-[#F4F6F8]"] { background-color: #0f172a; }
+.dark [class*="bg-[#F7F8FA]"] { background-color: #111a2b; }
+.dark [class*="bg-[#F1E7C9]"],
+.dark [class*="bg-[#F7EFCF]"],
+.dark [class*="bg-[#EBDDB2]"] { background-color: #3a311b; }
+.dark [class*="bg-[#F6E3D6]"] { background-color: #3a271c; }
+
+.dark [class*="bg-[#6B8BA4]"] { background-color: #7fa6c4; }
+.dark [class*="hover:bg-[#6B8BA4]"]:hover { background-color: #8fb6d4; }
+.dark [class*="bg-[#6E8F74]"] { background-color: #7fae86; }
+.dark [class*="bg-[#8FA98B]"] { background-color: #8fae8b; }
+.dark [class*="bg-[#D9817A]"] { background-color: #e08f88; }
+.dark [class*="hover:bg-[#5B7A93]"]:hover { background-color: #8fb6d4; }
+.dark [class*="hover:bg-[#5F8065]"]:hover { background-color: #8fbe96; }
+.dark [class*="hover:bg-[#C97067]"]:hover { background-color: #eda098; }
+.dark [class*="hover:bg-[#F6DEDB]"]:hover { background-color: #502a32; }
+.dark [class*="hover:bg-[#E1EAF2]"]:hover { background-color: #263c50; }
+.dark [class*="hover:bg-[#EBDDB2]"]:hover { background-color: #4a3d22; }
+
+.dark [class*="text-[#A4514A]"] { color: #f2a8a2; }
+.dark [class*="text-[#C2403A]"] { color: #fca5a5; }
+.dark [class*="text-[#D9817A]"] { color: #f2a8a2; }
+.dark [class*="text-[#4B6B50]"] { color: #93c99a; }
+.dark [class*="text-[#6E8F74]"] { color: #93c99a; }
+.dark [class*="text-[#3F5D76]"] { color: #9ac2e0; }
+.dark [class*="text-[#4F6F8A]"] { color: #9ac2e0; }
+.dark [class*="text-[#6B8BA4]"] { color: #9ac2e0; }
+.dark [class*="text-[#4A5F72]"] { color: #a3b8c9; }
+.dark [class*="text-[#6B5A22]"],
+.dark [class*="text-[#7A6420]"] { color: #e5c978; }
+.dark [class*="text-[#9A5A34]"] { color: #e6a87e; }
+
+.dark [class*="border-[#6B8BA4]"] { border-color: #33445f; }
+.dark [class*="border-[#E1EAF2]"] { border-color: #1c2d3d; }
+.dark [class*="border-[#F6DEDB]"] { border-color: #3d2228; }
+.dark [class*="ring-[#6B8BA4]"] { --tw-ring-color: #33445f; }
+.dark [class*="ring-[#8FA98B]"] { --tw-ring-color: #2b4332; }
+.dark [class*="ring-[#D9817A]"] { --tw-ring-color: #3d2228; }
+
+/* 圖表軸線、格線、節點與提示框 */
+.dark .recharts-cartesian-axis-tick text {
+  fill: #94a3b8;
+}
+.dark .recharts-cartesian-grid line,
+.dark .recharts-reference-line line {
+  stroke: #22304a;
+}
+.dark .recharts-legend-item-text {
+  color: #cbd5e1;
+}
+.dark .recharts-tooltip-wrapper > div {
+  background: #131c2e !important;
+  border-color: #22304a !important;
+  color: #e2e8f0 !important;
+}
+.dark svg line[stroke="#E2E8F0"],
+.dark svg line[stroke="#CBD5E1"] {
+  stroke: #22304a;
 }

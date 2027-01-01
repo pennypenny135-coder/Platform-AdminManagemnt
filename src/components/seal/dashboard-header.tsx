@@ -3,6 +3,7 @@
 import { Database, Menu, Plus, ShieldCheck, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AccountMenu } from "@/components/admin/account-menu";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 interface DashboardHeaderProps {
   dateLabel: string;
@@ -69,6 +70,7 @@ export function DashboardHeader({
             新建用印申請
           </Button>
         ) : null}
+        <ThemeToggle />
         <div className="pl-1">
           <AccountMenu onOpenDataManager={onOpenDataManager} onToast={onToast} />
         </div>
